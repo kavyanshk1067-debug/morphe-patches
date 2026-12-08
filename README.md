@@ -38,6 +38,7 @@ Pixel 8 with a 35,000-track Jellyfin library.
 | Hide Home and Browse ads | Yes | Hides image and video brand-ad sections on Home and Browse. |
 | Hide player ad cards | Yes | Hides image brand-ad cards and embedded ad pages in Now Playing. |
 | Block ad slot requests | No | Stops Spotify from asking its ad service for ads in its ad slots, including audio and app-open slots, by answering every request with "no ad". Experimental and not yet tested on a device: it may not stop audio ads, and Spotify's behavior without ads is unverified. Turn it off in Spicetify settings if playback misbehaves. See [AD_SLOTS.md](AD_SLOTS.md). |
+| Adblockify | No | The Android version of the desktop Adblockify extension: one switch that turns on ad slot request blocking and hides the brand-ad sections on Home and Browse and the ad cards in Now Playing. Experimental and not yet tested on a device: in-stream audio ads may still play. See [ADBLOCKIFY.md](ADBLOCKIFY.md). |
 | Hide Premium tab | Yes | Hides the Premium navigation tab. Change this in Spicetify settings, then restart Spotify. |
 | Local files from a server | Opt-in | Streams an HTTPS WebDAV folder or Jellyfin library into Local Files and Your Library, with its own filter chip. Requires Android 8 or later, byte-range support, and Spotify's Local audio files setting; configure the server in Spotify's Spicetify settings. Not available for root mount installs, because its track provider and server browser must be in the manifest. |
 

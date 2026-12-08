@@ -12,6 +12,7 @@ import android.view.ViewGroup;
 import android.text.TextUtils;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import app.spicetify.extension.spotify.ads.Adblockify;
 import app.spicetify.extension.spotify.extensions.Extensions;
 import java.util.ArrayList;
 import java.util.List;
@@ -178,6 +179,7 @@ public final class SpicetifySettingsScreen extends ContextThemeWrapper {
         if (InstalledPatches.hideBrandAds()) ads.add("Home and Browse");
         if (InstalledPatches.hidePlayerAdCards()) ads.add("Now Playing");
         if (InstalledPatches.blockAdSlots()) ads.add("Ad requests");
+        if (InstalledPatches.adblockify()) ads.add("Adblockify");
         any |= category(content, "encore_icon_ad_free_24", "Ads", ads, PAGE_ADS);
         List<String> home = new ArrayList<>();
         if (InstalledPatches.hidePremiumTab()) home.add("Premium tab");
@@ -209,6 +211,14 @@ public final class SpicetifySettingsScreen extends ContextThemeWrapper {
     }
 
     private void buildAds(LinearLayout content) {
+        if (InstalledPatches.adblockify()) {
+            SpotifyStyle.toggleRow(content, "Adblockify",
+                    "Block ad slot requests and hide ad sections on Home, Browse and Now Playing together, as the desktop Adblockify extension does. Experimental: in-stream audio ads may still play.",
+                    PatchSettings.adblockifyEnabled(), (button, enabled) -> {
+                        Adblockify.setEnabled(enabled);
+                        refreshRestartBar();
+                    });
+        }
         if (InstalledPatches.hideBrandAds()) {
             SpotifyStyle.toggleRow(content, "Hide Home and Browse ads",
                     "Hide image and video brand-ad sections on Home and Browse. Audio ads and upgrade prompts are unchanged.",
