@@ -43,9 +43,9 @@ Pixel 8 with a 35,000-track Jellyfin library.
 | Local files from a server | Opt-in | Streams an HTTPS WebDAV folder or Jellyfin library into Local Files and Your Library, with its own filter chip. Requires Android 8 or later, byte-range support, and Spotify's Local audio files setting; configure the server in Spotify's Spicetify settings. Not available for root mount installs, because its track provider and server browser must be in the manifest. |
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.4.0](https://github.com/spicetify/morphe-patches/releases/tag/v1.4.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;8 patches total
+> **[v1.0.0](https://github.com/kavyanshk1067-debug/morphe-patches/releases/tag/v1.0.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;10 patches total
 <details open>
-<summary>📦 Spotify&nbsp;&nbsp;•&nbsp;&nbsp;8 patches</summary>
+<summary>📦 Spotify&nbsp;&nbsp;•&nbsp;&nbsp;10 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -55,6 +55,8 @@ Pixel 8 with a 35,000-track Jellyfin library.
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
+| [Adblockify](#adblockify) | Blocks ads the way the desktop Adblockify extension does: no ad slot requests, and no brand-ad sections on Home and Browse or ad cards in Now Playing, behind one switch. Does not change your subscription or hide upsell popups, and in-stream audio ads are decided on Spotify's servers, so they may still play. Experimental. |  |
+| [Block ad slot requests](#block-ad-slot-requests) | Stops Spotify from requesting ads for its ad slots, including audio and app-open slots. Experimental and untested on a device: it may not stop audio ads, and Spotify may behave differently when no ad is returned. Turn it off in Spicetify settings if playback misbehaves. |  |
 | [Clean sharing links](#clean-sharing-links) | Removes sharing identifiers and marketing parameters from open.spotify.com links. Keeps playback timestamps, context, and other parameters. |  |
 | [Hide Home and Browse ads](#hide-home-and-browse-ads) | Hides image and video brand-ad sections on Home and Browse. Does not suppress audio ads, player ads, or upgrade prompts. Experimental. |  |
 | [Hide Premium tab](#hide-premium-tab) | Hides the Premium navigation tab. Change this in Spicetify settings, then restart Spotify. Does not change your subscription or remove other ads. |  |
