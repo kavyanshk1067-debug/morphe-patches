@@ -15,6 +15,8 @@ public final class PatchSettings {
     private static final String HIDE_PREMIUM_TAB = "hide_premium_tab";
     private static final String HIDE_BRAND_ADS = "hide_brand_ads";
     private static final String HIDE_PLAYER_AD_CARDS = "hide_player_ad_cards";
+    private static final String BLOCK_AD_SLOTS = "block_ad_slots";
+    private static final String ADBLOCKIFY = "adblockify";
     private static volatile SharedPreferences preferences;
     private static volatile Context applicationContext;
     private static volatile String startupState;
@@ -103,5 +105,29 @@ public final class PatchSettings {
         SharedPreferences current = preferences;
         if (current == null) throw new IllegalStateException("Spicetify settings are not initialized.");
         current.edit().putBoolean(HIDE_PLAYER_AD_CARDS, enabled).apply();
+    }
+
+    /** Read on every ad slot request, so changing it needs no restart. */
+    public static boolean blockAdSlotsEnabled() {
+        SharedPreferences current = preferences;
+        return current != null && current.getBoolean(BLOCK_AD_SLOTS, true);
+    }
+
+    public static void setBlockAdSlotsEnabled(boolean enabled) {
+        SharedPreferences current = preferences;
+        if (current == null) throw new IllegalStateException("Spicetify settings are not initialized.");
+        current.edit().putBoolean(BLOCK_AD_SLOTS, enabled).apply();
+    }
+
+    /** The master switch of the Adblockify patch. Read on every ad decision, so it needs no restart. */
+    public static boolean adblockifyEnabled() {
+        SharedPreferences current = preferences;
+        return current != null && current.getBoolean(ADBLOCKIFY, true);
+    }
+
+    public static void setAdblockifyEnabled(boolean enabled) {
+        SharedPreferences current = preferences;
+        if (current == null) throw new IllegalStateException("Spicetify settings are not initialized.");
+        current.edit().putBoolean(ADBLOCKIFY, enabled).apply();
     }
 }
